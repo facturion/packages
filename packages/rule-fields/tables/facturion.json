@@ -97,12 +97,16 @@
           "role": "condition"
         },
         {
+          "path": "/lines/~*/vat/category_code",
+          "role": "condition"
+        },
+        {
           "path": "/seller/vat_id",
           "role": "condition"
         }
       ],
       "note": "Only a hint. The invoice charges no VAT and the seller has no VAT ID, which looks like a small business under §19 UStG (Kleinunternehmer). If it is one, the invoice must say so in a note or exemption reason; if it isn't, the VAT is missing.",
-      "remark": "Fires when every line's rate is 0 or absent, there's no seller VAT ID and no Kleinunternehmer wording in notes or breakdown reasons."
+      "remark": "Fires when every line's rate is 0 or absent, not every line's category explains it (AE, K, G, O, Z), there's no seller VAT ID and no Kleinunternehmer wording in notes or breakdown reasons."
     },
     "FCT-VAT-DE-05": {
       "kind": "missing-any",
@@ -229,6 +233,72 @@
         }
       ],
       "note": "Only a hint. The invoice is marked as an intra-community supply, but seller and buyer are in the same country. Either the VAT category or one of the addresses is wrong."
+    },
+    "FCT-VAT-DE-09": {
+      "kind": "missing-any",
+      "fields": [
+        {
+          "path": "/notes",
+          "role": "target"
+        },
+        {
+          "path": "/vat_breakdown/~?category_code=E/reason",
+          "role": "target"
+        },
+        {
+          "path": "/vat_breakdown/~?reason_code=VATEX-EU-D/reason_code",
+          "role": "condition"
+        },
+        {
+          "path": "/vat_breakdown/~?reason_code=VATEX-EU-F/reason_code",
+          "role": "condition"
+        },
+        {
+          "path": "/vat_breakdown/~?reason_code=VATEX-EU-I/reason_code",
+          "role": "condition"
+        },
+        {
+          "path": "/vat_breakdown/~?reason_code=VATEX-EU-J/reason_code",
+          "role": "condition"
+        }
+      ],
+      "note": "Only a warning. The invoice uses the margin scheme for second-hand goods, works of art or collectors' items, and German VAT law then requires a fixed statement, such as \"Gebrauchtgegenstände/Sonderregelung\" (or the English \"margin scheme – second-hand goods\"). Add it as an invoice note, or as the exemption reason of that VAT entry.",
+      "remark": "The check reads the exemption reason codes VATEX-EU-D/F (second-hand), I (works of art), J (collectors' items) and searches all notes and every breakdown reason for the matching wording. Those codes belong to category E (BR-E-10 family), hence the E entry's reason as the natural place."
+    },
+    "FCT-VAT-DE-10": {
+      "kind": "missing",
+      "fields": [
+        {
+          "path": "/seller/vat_id",
+          "role": "target"
+        },
+        {
+          "path": "/buyer/vat_id",
+          "role": "target"
+        },
+        {
+          "path": "/lines/~?vat~1category_code=AE/vat/category_code",
+          "role": "condition"
+        },
+        {
+          "path": "/document_allowances/~?vat_category_code=AE/vat_category_code",
+          "role": "condition"
+        },
+        {
+          "path": "/document_charges/~?vat_category_code=AE/vat_category_code",
+          "role": "condition"
+        },
+        {
+          "path": "/seller/address/country_code",
+          "role": "condition"
+        },
+        {
+          "path": "/buyer/address/country_code",
+          "role": "condition"
+        }
+      ],
+      "note": "Only a warning. For reverse charge from Germany to a buyer in another EU country, German VAT law requires both parties' VAT IDs. The seller's tax number or a registration number of the buyer doesn't replace them.",
+      "remark": "Fires only with seller country DE and buyer country in the EU but not DE; each absent VAT ID is what's missing (the message lists them). Stricter than BR-AE-02, which accepts BT-32/BT-63 and BT-47."
     }
   }
 }
