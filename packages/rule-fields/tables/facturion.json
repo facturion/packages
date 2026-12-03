@@ -97,12 +97,16 @@
           "role": "condition"
         },
         {
+          "path": "/lines/~*/vat/category_code",
+          "role": "condition"
+        },
+        {
           "path": "/seller/vat_id",
           "role": "condition"
         }
       ],
       "note": "Only a hint. The invoice charges no VAT and the seller has no VAT ID, which looks like a small business under §19 UStG (Kleinunternehmer). If it is one, the invoice must say so in a note or exemption reason; if it isn't, the VAT is missing.",
-      "remark": "Fires when every line's rate is 0 or absent, there's no seller VAT ID and no Kleinunternehmer wording in notes or breakdown reasons."
+      "remark": "Fires when every line's rate is 0 or absent, not every line's category explains it (AE, K, G, O, Z), there's no seller VAT ID and no Kleinunternehmer wording in notes or breakdown reasons."
     },
     "FCT-VAT-DE-05": {
       "kind": "missing-any",
